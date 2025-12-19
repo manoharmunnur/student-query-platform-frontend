@@ -102,7 +102,7 @@ class FacultyService {
   }
 
   forgotPasswordReset(resetToken, newPassword) {
-    return axios.post(`${FORGOT_BASE}/reset-password`, null, {
+    return axios.patch(`${FORGOT_BASE}/reset-password`, null, {
       params: { resetToken, newPassword }
     });
   }
