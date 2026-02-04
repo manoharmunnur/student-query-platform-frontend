@@ -39,7 +39,7 @@ export default function StudentForm({ mode = "register", studentData = null }) {
   // Load edit data
   useEffect(() => {
     if (isEditMode && studentData) {
-      setStudent({ ...studentData, password: "" });
+      setStudent({ ...studentData});
       setOtpVerified(true);
     }
   }, [isEditMode, studentData]);
@@ -269,7 +269,7 @@ export default function StudentForm({ mode = "register", studentData = null }) {
                     className="form-control form-control-lg" 
                     placeholder="your.email@example.com" 
                     required 
-                    disabled={Boolean(tempId)}
+                    disabled={isEditMode || Boolean(tempId)}
                   />
                   <small className="text-muted">
                     Fill all fields and click "Register & Send OTP" at bottom

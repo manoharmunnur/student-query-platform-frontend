@@ -41,7 +41,7 @@ export default function FacultyForm({ mode = "register", facultyData = null }) {
   // Load edit data
   useEffect(() => {
     if (isEditMode && facultyData) {
-      setFaculty({ ...facultyData, password: "" });
+      setFaculty({ ...facultyData});
       setOtpVerified(true);
     }
   }, [isEditMode, facultyData]);
@@ -268,7 +268,7 @@ export default function FacultyForm({ mode = "register", facultyData = null }) {
                     className="form-control form-control-lg" 
                     placeholder="your.email@example.com" 
                     required 
-                    disabled={Boolean(tempId)}
+                    disabled={isEditMode || Boolean(tempId)}
                   />
                   <small className="text-muted">
                     Fill all fields and click "Register & Send OTP" at bottom

@@ -1,7 +1,10 @@
 import axios from "axios";
 
-const FACULTY_BASE = "https://student-query-platform-backend.onrender.com/sqp/faculty";
-const FORGOT_BASE = "https://student-query-platform-backend.onrender.com/forgot-password";
+const FACULTY_BASE = "http://localhost:8080/sqp/faculty";
+const FORGOT_BASE = "http://localhost:8080/forgot-password";
+
+// const FACULTY_BASE = "https://student-query-platform-backend.onrender.com/sqp/faculty";
+// const FORGOT_BASE = "https://student-query-platform-backend.onrender.com/forgot-password";
 
 class FacultyService {
   // TEMP REGISTRATION + OTP FLOW

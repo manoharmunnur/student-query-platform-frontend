@@ -1,6 +1,8 @@
 import axios from "axios";
 
-const API_BASE = "https://student-query-platform-backend.onrender.com/sqp/answers";
+const API_BASE = "http://localhost:8080/sqp/answers";
+
+// const API_BASE = "https://student-query-platform-backend.onrender.com/sqp/answers";
 
 class AnswerService {
   // Create answer

@@ -205,6 +205,11 @@ const FacultyDashboard = () => {
     navigate("/faculty/home");
   };
 
+  // only faculty queries for left side
+  const facultyQueries = queries.filter(
+    (q) => q.createdByRole === "FACULTY"
+  );
+
   // only student queries for left side
   const studentQueries = queries.filter((q) => q.createdByRole === "STUDENT");
   const notResolvedQueries = studentQueries.filter(
@@ -351,6 +356,35 @@ const FacultyDashboard = () => {
                   ))}
                 </ul>
               )}
+              <hr />
+
+              <h6 className="mb-2">Faculty Queries</h6>
+              
+              {facultyQueries.length === 0 ? (
+                <p className="small text-muted">No faculty queries.</p>
+              ) : (
+                <ul className="list-group mb-3">
+                  {facultyQueries.map((q) => (
+                    <li
+                      key={q.id}
+                      className={
+                        "list-group-item list-group-item-action" +
+                        (selectedQueryId === q.id ? " active text-white" : "")
+                      }
+                      style={{ cursor: "pointer" }}
+                      onClick={() => handleSelectQuery(q.id)}
+                    >
+                      <div className="fw-bold">{q.title}</div>
+                      <small>
+                        {q.priority} | {q.status}
+                      </small>
+                      <br />
+                      <small>By Faculty: {q.createdByUserId}</small>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
             </div>
           </div>
         </div>

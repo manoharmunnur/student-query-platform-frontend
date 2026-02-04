@@ -1,7 +1,10 @@
 import axios from "axios";
 
-const STUDENT_BASE = "https://student-query-platform-backend.onrender.com/sqp/student";
-const FORGOT_BASE = "https://student-query-platform-backend.onrender.com/forgot-password";
+const STUDENT_BASE = "http://localhost:8080/sqp/student";
+const FORGOT_BASE = "http://localhost:8080/forgot-password";
+
+// const STUDENT_BASE = "https://student-query-platform-backend.onrender.com/sqp/student";
+// const FORGOT_BASE = "https://student-query-platform-backend.onrender.com/forgot-password";
 
 class StudentService {
 
